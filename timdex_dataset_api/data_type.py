@@ -251,7 +251,9 @@ class TIMDEXDataType(ABC):
     ) -> Iterator[pa.RecordBatch]:
         """Yield ``pyarrow.RecordBatch`` objects from an iterator of row objects."""
         for i, batch in enumerate(
-            itertools.batched(rows_iter, self.timdex_dataset.config.write_batch_size)
+            itertools.batched(
+                rows_iter, self.timdex_dataset.config.write_batch_size, strict=False
+            )
         ):
             row_dicts = [row.to_dict() for row in batch]
             record_batch = pa.RecordBatch.from_pylist(row_dicts)
